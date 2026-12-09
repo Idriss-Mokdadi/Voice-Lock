@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.ndimage import binary_closing, binary_dilation, median_filter
+from scipy.ndimage import binary_closing, binary_dilation, label, median_filter
 
 from src.config import FRAME_LENGTH, HOP_LENGTH, SR
 
@@ -13,6 +13,7 @@ ZCR_THRESHOLD = 0.25
 MEDIAN_FRAMES = 5
 GAP_FRAMES = 15
 HANGOVER_FRAMES = 8
+MIN_SEGMENT_FRAMES = 10
 MIN_SPEECH_DURATION = 0.3
 
 
@@ -44,6 +45,16 @@ def energy_threshold(energy_db):
     return max(noise + ENERGY_RATIO * span, ABS_FLOOR_DB)
 
 
+def remove_short_segments(mask, min_frames=MIN_SEGMENT_FRAMES):
+    labels, n = label(mask)
+    if n == 0:
+        return mask
+    sizes = np.bincount(labels.ravel())
+    keep = sizes >= min_frames
+    keep[0] = False
+    return keep[labels]
+
+
 def speech_mask(y):
     frames = frame_signal(y)
     energy = frame_energy_db(frames)
@@ -58,6 +69,8 @@ def speech_mask(y):
         mask = median_filter(mask.astype(np.uint8), size=MEDIAN_FRAMES, mode="nearest").astype(bool)
     if mask.any():
         mask = binary_closing(mask, structure=np.ones(GAP_FRAMES), border_value=0) | mask
+        mask = remove_short_segments(mask)
+    if mask.any():
         mask = binary_dilation(mask, structure=np.ones(2 * HANGOVER_FRAMES + 1))
     return mask
 
