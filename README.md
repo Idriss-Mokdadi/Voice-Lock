@@ -79,4 +79,8 @@ The application provides two main interfaces:
 
 ## 8. Project Status
 
+<<<<<<< Updated upstream
 The application interface and audio recording module have been prepared. Model integration and performance evaluation are in progress.
+=======
+The application interface and audio recording module have been prepared. Model integration and performance evaluation are in progress.
+>>>>>>> Stashed changes
