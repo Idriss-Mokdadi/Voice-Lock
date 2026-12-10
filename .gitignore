@@ -3,3 +3,6 @@ __pycache__/
 data/
 results/
 *.zip
+.streamlit/secrets.toml
+*-firebase-adminsdk-*.json
+models/people.json

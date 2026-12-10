@@ -4,20 +4,7 @@ import numpy as np
 import sounddevice as sd
 import soundfile as sf
 
-from src.config import HOME_CORPUS_DIR, RECORD_DURATION, SR
-
-PHRASES = [
-    "Bonjour, je souhaite ouvrir la porte du laboratoire.",
-    "Le traitement du signal audio commence par l'échantillonnage.",
-    "Ma voix est ma clé, elle ne ressemble à aucune autre.",
-    "Aujourd'hui il fait beau et le ciel est très clair.",
-    "Les coefficients cepstraux décrivent le timbre de la voix.",
-    "Je confirme mon identité en lisant cette phrase à voix haute.",
-    "Un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix.",
-    "La transformée de Fourier rapide calcule le spectre.",
-    "Merci de vérifier mon identité avant de m'ouvrir.",
-    "Le projet Voice Lock reconnaît la personne qui parle.",
-]
+from src.config import HOME_CORPUS_DIR, PHRASES, RECORD_DURATION, SR
 
 
 def record(duration=RECORD_DURATION, sr=SR):

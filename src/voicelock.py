@@ -18,12 +18,17 @@ def load_threshold(models_dir):
     return float(json.loads(path.read_text(encoding="utf-8"))["threshold"])
 
 
-def load_system(models_dir=MODELS_DIR):
+def load_system(models_dir=MODELS_DIR, store=None):
     models_dir = Path(models_dir)
     ubm_path = models_dir / "ubm.joblib"
     ubm = load_model(ubm_path) if ubm_path.is_file() else None
-    speakers = {path.stem: load_model(path) for path in sorted((models_dir / "speakers").glob("*.joblib"))}
-    return {"ubm": ubm, "speakers": speakers, "threshold": load_threshold(models_dir)}
+    if store is not None:
+        speakers = store.load_speakers()
+        roles = {p["name"]: p["role"] for p in store.people()}
+    else:
+        speakers = {path.stem: load_model(path) for path in sorted((models_dir / "speakers").glob("*.joblib"))}
+        roles = {name: "user" for name in speakers}
+    return {"ubm": ubm, "speakers": speakers, "roles": roles, "threshold": load_threshold(models_dir)}
 
 
 def prepare_audio(y, sr):
