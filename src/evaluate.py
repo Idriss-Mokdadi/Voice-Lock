@@ -152,6 +152,21 @@ def main():
     plot_scores(genuine, impostor, threshold, FIGURES_DIR / "scores.png")
     plot_confusion(all_labels, open_pred, names, FIGURES_DIR / "confusion.png")
     (MODELS_DIR / "threshold.json").write_text(json.dumps({"threshold": threshold, "eer": eer}, indent=2), encoding="utf-8")
+    summary = {
+        "threshold": threshold,
+        "eer": eer,
+        "far": float(far[0]),
+        "frr": float(frr[0]),
+        "closed_rate": float(closed_rate),
+        "open_rate": float(open_rate),
+        "n_home_tests": len(labels),
+        "n_unknown_tests": int(len(unknown)),
+        "ubm_components": int(system["ubm"].n_components),
+        "people": names,
+        "genuine": [round(float(v), 4) for v in genuine],
+        "impostor": [round(float(v), 4) for v in impostor],
+    }
+    (MODELS_DIR / "evaluation.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
     n_comp = system["ubm"].n_components
     lines = [
